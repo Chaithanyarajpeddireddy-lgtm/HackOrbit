@@ -186,7 +186,7 @@ class HealthAndAuthIntegrationTest {
                 .andExpect(jsonPath("$.success").value(false))
                 .andExpect(jsonPath("$.errorCode").value("FORBIDDEN"));
 
-        // ADMIN role passes security check (404 because admin controller is Phase 10, not 403)
+        // ADMIN role passes security check and receives dashboard response
         userRepository.save(new UserEntity(
                 UUID.randomUUID(),
                 "Admin User",
@@ -205,6 +205,7 @@ class HealthAndAuthIntegrationTest {
 
         mockMvc.perform(get("/api/v1/admin/dashboard")
                         .header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true));
     }
 }

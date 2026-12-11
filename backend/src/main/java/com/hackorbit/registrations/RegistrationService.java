@@ -2,6 +2,8 @@ package com.hackorbit.registrations;
 
 import com.hackorbit.common.api.ErrorCode;
 import com.hackorbit.common.exception.ApiException;
+import com.hackorbit.notifications.NotificationService;
+import com.hackorbit.notifications.NotificationType;
 import com.hackorbit.opportunities.model.OpportunityEntity;
 import com.hackorbit.opportunities.model.OpportunityType;
 import com.hackorbit.opportunities.model.RegistrationStatus;
@@ -26,17 +28,20 @@ public class RegistrationService {
     private final RegistrationDocumentRepository documentRepository;
     private final OpportunityQueryService opportunityQueryService;
     private final OpportunityMapper opportunityMapper;
+    private final NotificationService notificationService;
 
     public RegistrationService(
             OpportunityRegistrationRepository registrationRepository,
             RegistrationDocumentRepository documentRepository,
             OpportunityQueryService opportunityQueryService,
-            OpportunityMapper opportunityMapper
+            OpportunityMapper opportunityMapper,
+            NotificationService notificationService
     ) {
         this.registrationRepository = registrationRepository;
         this.documentRepository = documentRepository;
         this.opportunityQueryService = opportunityQueryService;
         this.opportunityMapper = opportunityMapper;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -134,7 +139,15 @@ public class RegistrationService {
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, "Registration not found"));
         reg.setStatus(newStatus);
         reg.setReviewedAt(Instant.now().truncatedTo(ChronoUnit.SECONDS));
-        return toDto(registrationRepository.save(reg));
+        OpportunityRegistrationEntity saved = registrationRepository.save(reg);
+        notificationService.notifyUser(
+                saved.getUserId(),
+                saved.getOpportunity().getId(),
+                "Application status updated: " + newStatus.name(),
+                "Your application for \"" + saved.getOpportunity().getTitle() + "\" is now " + newStatus.name() + ".",
+                NotificationType.APPLICATION_STATUS
+        );
+        return toDto(saved);
     }
 
     private OpportunityRegistrationEntity findOwnedRegistration(UUID userId, UUID registrationId) {

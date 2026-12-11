@@ -54,18 +54,21 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/refresh").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/hackathons/matches").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/hackathons/matches", "/api/v1/research/jobs/*").authenticated()
                         .requestMatchers(HttpMethod.GET,
                                 "/api/v1/opportunities", "/api/v1/opportunities/*", "/api/v1/opportunities/*/calendar",
                                 "/api/v1/hackathons", "/api/v1/hackathons/*", "/api/v1/hackathons/*/*",
                                 "/api/v1/conferences", "/api/v1/conferences/*",
                                 "/api/v1/competitions", "/api/v1/competitions/*",
                                 "/api/v1/explore/globe", "/api/v1/explore/filters",
-                                "/api/v1/organizations/*", "/api/v1/people/*", "/api/v1/problems/*",
+                                "/api/v1/organizations/*", "/api/v1/people/*",
+                                "/api/v1/problems/*", "/api/v1/problems/*/analysis", "/api/v1/problems/*/papers",
+                                "/api/v1/research/*",
                                 "/api/v1/skills", "/api/v1/sources",
                                 "/api/v1/certificates/verify/*",
                                 "/api/v1/community/posts", "/api/v1/community/posts/*", "/api/v1/community/posts/*/comments"
                         ).permitAll()
+                        .requestMatchers("/api/v1/sources", "/api/v1/sources/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )

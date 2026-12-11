@@ -83,17 +83,17 @@
 **Done:** evidence-backed report clearly separates facts and recommendations.
 
 ## Phase 8 — Problem analysis, A–Z roadmap & AI Project Lab
-- [ ] Implement problem analysis preserving official wording and extracting requirements/criteria.
-- [ ] Implement exact A–Z stage schema (all 26 stages, `NOT_APPLICABLE` rationale, acyclic dependencies, endpoint references).
-- [ ] Adapt roadmap & contextual mentor APIs into **AI Project Lab** (`/project-lab/projects`, `/project-lab/sessions*`, `/project-lab/sessions/{id}/chat`). *(Multi-user team-workspace & OTP APIs skipped per current scope.)*
+- [x] Implement problem analysis preserving official wording and extracting requirements/criteria.
+- [x] Implement exact A–Z stage schema (all 26 stages, `NOT_APPLICABLE` rationale, acyclic dependencies, endpoint references).
+- [x] Adapt roadmap & contextual mentor APIs into **AI Project Lab** (`/project-lab/projects`, `/project-lab/sessions*`, `/project-lab/sessions/{id}/chat`). *(Multi-user team-workspace & OTP APIs skipped per current scope.)*
 - [ ] Connect AI Project Lab UI to task progress and contextual AI chat.
 **Done:** each selected problem generates a complete A–Z roadmap runnable in AI Project Lab.
 
 ## Phase 9 — Notifications+ & Admin console (Users, Opportunities, Sources & Jobs)
-- [ ] Upgrade notifications with unread count (`GET /notifications/unread-count`), `mark-all-read`, and `notification_preferences`.
-- [ ] Notify saved-event / matched users about deadline, application status, and material changes.
-- [ ] Build Admin user management (`GET/PATCH /admin/users`) and Admin opportunity CRUD (`GET/POST/PATCH/DELETE /admin/opportunities`).
-- [ ] Build Admin application review (`PATCH /admin/registrations/{id}/status`), source health, discovery/research job monitor, and duplicate review queue.
+- [x] Upgrade notifications with unread count (`GET /notifications/unread-count`), `mark-all-read`, and `notification_preferences`.
+- [x] Notify saved-event / matched users about deadline, application status, and material changes.
+- [x] Build Admin user management (`GET/PATCH /admin/users`) and Admin opportunity CRUD (`GET/POST/PATCH/DELETE /admin/opportunities`).
+- [x] Build Admin application review (`PATCH /admin/registrations/{id}/status`), source health, discovery/research job monitor, and duplicate review queue.
 **Done:** admin can manage users, opportunities, applications, sources & jobs, and users receive configurable alerts.
 
 ## Phase 10 — Integration testing & quality gates
