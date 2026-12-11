@@ -54,6 +54,16 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/refresh").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/hackathons/matches").authenticated()
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/v1/opportunities", "/api/v1/opportunities/*", "/api/v1/opportunities/*/calendar",
+                                "/api/v1/hackathons", "/api/v1/hackathons/*", "/api/v1/hackathons/*/*",
+                                "/api/v1/conferences", "/api/v1/conferences/*",
+                                "/api/v1/competitions", "/api/v1/competitions/*",
+                                "/api/v1/explore/globe", "/api/v1/explore/filters",
+                                "/api/v1/organizations/*", "/api/v1/people/*", "/api/v1/problems/*",
+                                "/api/v1/skills", "/api/v1/sources"
+                        ).permitAll()
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
