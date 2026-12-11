@@ -1,4 +1,4 @@
-﻿# HackOrbit — System Design
+# HackOrbit — System Design
 
 **Version:** 2.0 | Canonical architecture and data model
 
@@ -32,21 +32,30 @@ flowchart TD
 ## 3. Frontend routes
 | Route | Purpose |
 |---|---|
-| `/` | Dashboard |
-| `/discover` | Search/filter directory |
+| `/` | Dashboard & Cosmic Hero |
+| `/discover` | Search/filter directory (All Opportunities) |
 | `/explore` | Interactive 3D globe |
-| `/hackathons/:id` | Event intelligence |
+| `/hackathons/:id` | Hackathon intelligence & application |
+| `/conferences` | Conference directory |
+| `/conferences/:id` | Conference detail |
+| `/competitions` | Competition directory |
+| `/competitions/:id` | Competition detail & registration |
 | `/organizations/:id` | Organization profile/research |
 | `/people/:id` | Public professional profile |
 | `/problems/:id` | Problem analysis |
-| `/roadmaps/:id` | A–Z roadmap |
-| `/workspaces/:id` | Project execution workspace |
-| `/calendar` | Deadlines |
-| `/saved` | Saved events |
-| `/notifications` | User notifications |
-| `/admin` | Sources, jobs and review queue |
+| `/project-lab` | AI Project Lab (A–Z roadmaps & contextual AI guide) |
+| `/roadmaps/:id` | A–Z roadmap detail |
+| `/activity` | My Activity (My Applications, Registered Hackathons, Certificates) |
+| `/community` | Developer Community (posts, comments, reactions) |
+| `/profile` | Personal info, bio, avatar, skills & preferences |
+| `/calendar` | Deadlines & Add to Calendar export |
+| `/saved` | Saved opportunities |
+| `/notifications` | User notifications & preferences |
+| `/admin` | Users, opportunities, sources, jobs and review queue |
 
-Frontend feature modules: `discovery`, `globe`, `hackathons`, `intelligence`, `problems`, `roadmaps`, `workspaces`, `admin`, `shared/api`.
+*(Note: OTP verification and multi-user team-workspace routes are deferred from the current MVP scope.)*
+
+Frontend feature modules: `discovery`, `globe`, `opportunities`, `conferences`, `competitions`, `intelligence`, `problems`, `projectlab`, `activity`, `certificates`, `community`, `profile`, `admin`, `shared/api`.
 
 ### 3.1 Globe behavior
 - Use `three`, `@react-three/fiber` and a compatible camera/orbit-controls package.
@@ -65,9 +74,16 @@ Frontend feature modules: `discovery`, `globe`, `hackathons`, `intelligence`, `p
 com.hackorbit
 ├── auth
 ├── users
+├── skills
 ├── sources
 ├── discovery
+├── opportunities
 ├── hackathons
+├── conferences
+├── competitions
+├── registrations
+├── certificates
+├── community
 ├── organizations
 ├── people
 ├── problems
@@ -75,7 +91,7 @@ com.hackorbit
 ├── papers
 ├── ai
 ├── roadmaps
-├── workspaces
+├── projectlab
 ├── notifications
 ├── admin
 ├── scheduler
@@ -86,16 +102,25 @@ Each domain owns controllers, services, repositories, DTOs, entities and validat
 ## 5. Canonical database model
 Use UUID primary keys, foreign keys, UTC timestamps, Flyway migrations and indexes for common filters.
 
-- `users(id, name, email, password_hash, role, created_at, updated_at)`
+- `users(id, name, email, password_hash, role, enabled, bio, avatar_url, location, interests_json, personal_info_json, created_at, updated_at)`
+- `skills(id, name, slug, category, created_at)`
+- `user_skills(id, user_id, skill_id, proficiency_level, created_at)`
 - `sources(id, name, base_url, source_type, access_method, terms_url, enabled, rate_limit_policy, health_status, last_checked_at, last_success_at)`
-- `hackathons(id, title, normalized_title, description, official_url, registration_url, event_status, registration_status, participation_mode, country_code, country_name, city, venue, latitude, longitude, coordinates_verified, registration_start, registration_deadline, event_start, event_end, prize_amount, prize_currency, eligibility_json, team_size_min, team_size_max, judging_criteria_json, last_verified_at, created_at, updated_at)`
-- `event_sources(id, hackathon_id, source_id, source_url, external_event_id, first_seen_at, last_seen_at, extracted_at, source_confidence, is_official_source)`
+- `opportunities(id, opportunity_type, title, normalized_title, description, category, official_url, registration_url, event_status, registration_status, participation_mode, country_code, country_name, city, venue, latitude, longitude, coordinates_verified, registration_start, registration_deadline, event_start, event_end, prize_amount, prize_currency, eligibility_json, team_size_min, team_size_max, judging_criteria_json, last_verified_at, created_at, updated_at)` *(covers `HACKATHON`, `CONFERENCE`, `COMPETITION`; `hackathons` views/endpoints map to `opportunity_type = 'HACKATHON'`)*
+- `event_sources(id, opportunity_id, source_id, source_url, external_event_id, first_seen_at, last_seen_at, extracted_at, source_confidence, is_official_source)`
+- `saved_opportunities(id, user_id, opportunity_id, created_at)`
+- `opportunity_registrations(id, user_id, opportunity_id, status, team_name, notes, submitted_at, reviewed_at, updated_at)`
+- `registration_documents(id, registration_id, document_type, file_name, file_url, storage_key, mime_type, uploaded_at)`
+- `certificates(id, user_id, opportunity_id nullable, title, issuer, certificate_code, file_url, issued_at, verification_status, created_at)`
+- `community_posts(id, user_id, opportunity_id nullable, title, content, tags_json, created_at, updated_at)`
+- `community_comments(id, post_id, user_id, content, created_at, updated_at)`
+- `community_reactions(id, post_id, user_id, reaction_type, created_at)`
 - `organizations(id, name, normalized_name, website, description, industry, profile_status)`
-- `hackathon_organizations(id, hackathon_id, organization_id, relationship_type, evidence_source_id)`
+- `opportunity_organizations(id, opportunity_id, organization_id, relationship_type, evidence_source_id)`
 - `people(id, name, professional_title, biography, organization_name, public_profile_url)`
-- `hackathon_people(id, hackathon_id, person_id, event_role, evidence_source_id)`
-- `problem_statements(id, hackathon_id, title, official_description, normalized_description, category, track_name, source_url, verification_status, created_at, updated_at)`
-- `research_reports(id, hackathon_id, problem_statement_id nullable, research_type, status, report_json, model_provider, started_at, completed_at, error_summary)`
+- `opportunity_people(id, opportunity_id, person_id, event_role, evidence_source_id)`
+- `problem_statements(id, opportunity_id, title, official_description, normalized_description, category, track_name, source_url, verification_status, created_at, updated_at)`
+- `research_reports(id, opportunity_id, problem_statement_id nullable, research_type, status, report_json, model_provider, started_at, completed_at, error_summary)`
 - `research_sources(id, report_id, url, canonical_url, title, publisher, source_type, published_at, accessed_at, authority_level)`
 - `research_claims(id, report_id, claim_text, claim_type, information_class, confidence, verification_status)`
 - `claim_sources(id, claim_id, research_source_id, support_type)`
@@ -103,19 +128,23 @@ Use UUID primary keys, foreign keys, UTC timestamps, Flyway migrations and index
 - `roadmaps(id, user_id, problem_statement_id, title, status, inputs_json, roadmap_json, generated_at, updated_at)`
 - `roadmap_stages(id, roadmap_id, stage_code, stage_title, stage_order, objective, deliverables_json, acceptance_criteria_json)`
 - `roadmap_tasks(id, stage_id, title, description, task_order, status, estimated_minutes, dependency_ids_json, technical_notes, endpoint_refs_json)`
-- `workspaces(id, user_id, roadmap_id, title, status, target_deadline, created_at)`
-- `workspace_task_updates(id, workspace_id, roadmap_task_id, status, assignee, notes, updated_at)`
+- `project_lab_sessions(id, user_id, roadmap_id, title, status, target_deadline, created_at, updated_at)` *(solo AI Project Lab execution context; multi-user team workspaces deferred)*
+- `project_lab_task_updates(id, session_id, roadmap_task_id, status, notes, updated_at)`
 - `discovery_jobs(id, source_id nullable, job_type, status, idempotency_key, started_at, completed_at, records_found, records_created, records_updated, error_message, retry_count)`
-- `research_jobs(id, hackathon_id, report_id nullable, job_type, status, started_at, completed_at, error_message)`
-- `event_change_history(id, hackathon_id, field_name, old_value, new_value, source_url, changed_at)`
+- `research_jobs(id, opportunity_id, report_id nullable, job_type, status, started_at, completed_at, error_message)`
+- `event_change_history(id, opportunity_id, field_name, old_value, new_value, source_url, changed_at)`
 - `notifications(id, user_id, title, message, notification_type, read_at, created_at)`
+- `notification_preferences(id, user_id, email_enabled, in_app_enabled, deadline_alerts, match_alerts, application_alerts, updated_at)`
 
 Relationship types: `ORGANIZER`, `HOST`, `SPONSOR`, `COLLABORATOR`, `PARTNER`. Person roles: `JUDGE`, `JURY`, `MENTOR`, `SPEAKER`, `ORGANIZER`.
 
 ## 6. Shared enums
+- `opportunity_type`: `HACKATHON`, `CONFERENCE`, `COMPETITION`
 - `event_status`: `UPCOMING`, `ONGOING`, `COMPLETED`, `CANCELLED`, `POSTPONED`, `UNKNOWN`
 - `registration_status`: `NOT_OPEN`, `OPEN`, `CLOSED`, `UNKNOWN`
+- `application_status`: `PENDING`, `APPROVED`, `REJECTED`, `WITHDRAWN`
 - `participation_mode`: `ONLINE`, `IN_PERSON`, `HYBRID`, `UNKNOWN`
+- `reaction_type`: `LIKE`, `UPVOTE`, `CELEBRATE`, `INSIGHTFUL`
 - `job_status`: `QUEUED`, `RUNNING`, `PARTIAL`, `COMPLETED`, `FAILED`, `CANCELLED`
 - `verification_status`: `VERIFIED_OFFICIAL`, `VERIFIED_SECONDARY`, `UNVERIFIED`, `CONFLICTED`, `NOT_PUBLIC`
 - `information_class`: `OFFICIAL_FACT`, `RESEARCHED_FACT`, `AI_RECOMMENDATION`

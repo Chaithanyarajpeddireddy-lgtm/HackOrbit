@@ -32,6 +32,24 @@ public class UserEntity {
     @Column(nullable = false, length = 32)
     private UserRole role;
 
+    @Column(nullable = false)
+    private boolean enabled = true;
+
+    @Column(columnDefinition = "TEXT")
+    private String bio;
+
+    @Column(name = "avatar_url", length = 512)
+    private String avatarUrl;
+
+    @Column(length = 160)
+    private String location;
+
+    @Column(name = "interests_json", columnDefinition = "TEXT")
+    private String interestsJson;
+
+    @Column(name = "personal_info_json", columnDefinition = "TEXT")
+    private String personalInfoJson;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -46,6 +64,7 @@ public class UserEntity {
         this.email = email;
         this.passwordHash = passwordHash;
         this.role = role;
+        this.enabled = true;
     }
 
     @PrePersist
@@ -82,6 +101,58 @@ public class UserEntity {
 
     public UserRole getRole() {
         return role;
+    }
+
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getInterestsJson() {
+        return interestsJson;
+    }
+
+    public void setInterestsJson(String interestsJson) {
+        this.interestsJson = interestsJson;
+    }
+
+    public String getPersonalInfoJson() {
+        return personalInfoJson;
+    }
+
+    public void setPersonalInfoJson(String personalInfoJson) {
+        this.personalInfoJson = personalInfoJson;
     }
 
     public Instant getCreatedAt() {

@@ -3,8 +3,8 @@
 **Team:** NeuralNexus (**Team ID:** `089`)  
 **Members:**
 - **P. Chaithanya Raj (Team Lead)** — **Role 1: Core Backend, Database & Platform (`backend/` Core)**
-- **Shaik Sameer Ahmed / Shaik Rahimullah** *(assign 1 member)* — **Role 2: Frontend & 3D Globe (`frontend/`)**
-- **Shaik Sameer Ahmed / Shaik Rahimullah** *(assign 1 member)* — **Role 3: External APIs, Discovery & AI Integration (`backend/` Adapters/AI + `infra/`)**
+- **Shaik Rahimullah** — **Role 2: Frontend & 3D Globe (`frontend/`)**
+- **Shaik Sameer Ahmed** — **Role 3: External APIs, Discovery & AI Integration (`backend/` Adapters/AI + `infra/`)**
 
 > **Golden Rule:** All 3 tracks must strictly follow [`api.md`](./api.md), [`design.md`](./design.md), and [`knowledgebased.md`](./knowledgebased.md). Never change an endpoint path, response envelope, or DB column name without announcing it and updating the doc first.
 
@@ -19,10 +19,11 @@ Keeping folder and Java package boundaries strict guarantees all three developer
 
 **Owned Backend Packages:**
 - `common` — API success/error envelopes, global exception handler, CORS, validation, UTC helpers, security config
-- `auth` & `users` — Spring Security, JWT (`register`, `login`, `refresh`, `me`), `USER`/`ADMIN` RBAC, preferences, saved hackathons
-- `hackathons`, `organizations`, `people`, `problems` — Canonical entities, Flyway SQL migrations (all 23 tables), DTOs, public list/filter/detail endpoints, `GET /api/v1/explore/globe`, `GET /api/v1/explore/filters`
-- `workspaces`, `notifications`, `admin` — Workspace CRUD, task status lifecycle (`TODO`..`SKIPPED`), progress stats, notifications, admin dashboard & duplicate review queue endpoints
-- `GET /api/v1/health` and database/backend deployment
+- `auth`, `users`, `skills` — Spring Security, JWT (`register`, `login`, `refresh`, `me` — no OTP), `USER`/`ADMIN` RBAC, personal info/bio/avatar/skills, user-match API, saved opportunities & preferences
+- `opportunities`, `hackathons`, `conferences`, `competitions`, `organizations`, `people`, `problems` — Canonical entities, Flyway SQL migrations, DTOs, filters, `/opportunities/{id}/calendar` export, `GET /api/v1/explore/globe` & `/explore/filters`
+- `registrations`, `certificates`, `community` — Applications (`PENDING`/`APPROVED`/`REJECTED`/`WITHDRAWN`), document refs, My Activity, certificate download/verify/`My Certificates`, community posts/comments/reactions
+- `projectlab`, `notifications`, `admin` — Solo AI Project Lab sessions/tasks (multi-user team workspaces deferred), unread count/mark-all-read/preferences, admin users/opportunities/applications/review-queue endpoints
+- `GET /api/v1/health` and Supabase/backend deployment
 
 **What Role 1 Exposes to Role 3 (Service Interfaces):**
 - `HackathonPersistencePort` / `HackathonService` (upsert normalized events, write `event_change_history`, enqueue uncertain matches to review queue)
@@ -36,22 +37,20 @@ Keeping folder and Java package boundaries strict guarantees all three developer
 
 **Owned Modules & Routes:**
 - **Foundation:** React + TypeScript + Vite, Tailwind CSS, Router, TanStack Query (focus refetch + 60s dashboard/globe polling), `shared/api` client matching `api.md` envelopes & JWT refresh
-- **Directory & Event Pages (`discovery`, `hackathons`, `problems`):**
-  - `/` (Dashboard: upcoming & recently updated)
-  - `/discover` (Search, multi-facet filters, pagination, sorting)
-  - `/hackathons/:id` (Official details, provenance URLs, `event_change_history`, saved toggle)
-  - `/organizations/:id`, `/people/:id`, `/calendar`, `/saved`, `/notifications`
+- **Directory, Profiles, Activity & Community (`discovery`, `opportunities`, `conferences`, `competitions`, `activity`, `certificates`, `community`, `profile`):**
+  - `/`, `/discover`, `/hackathons/:id`, `/conferences`, `/conferences/:id`, `/competitions`, `/competitions/:id`
+  - `/profile` (personal info, bio, avatar, skills), `/activity` (My Applications, Registered Hackathons, Certificates), `/community` (posts, comments, reactions)
+  - `/organizations/:id`, `/people/:id`, `/calendar` (`Add to Calendar`), `/saved`, `/notifications` (unread count, mark-all-read, preferences)
 - **Interactive 3D Globe (`globe`):**
   - `/explore` using `three` + `@react-three/fiber` + orbit controls + licensed local Earth texture (with attribution)
-  - Plot **only** `physicalEvents` (`coordinatesVerified = true`), cluster at world zoom, click marker → preview card → `/hackathons/{id}`
+  - Plot **only** `physicalEvents` (`coordinatesVerified = true`), cluster at world zoom, click marker → preview card → opportunity detail
   - Separate UI collections/drawers for `onlineEvents` and `unlocatedEvents` (never fake map pins)
-  - Synchronized filters (`/explore/filters`), keyboard selection, reduced-motion support, and **accessible list fallback** on WebGL failure
-- **Intelligence, Roadmap, Workspace & Admin UI (`intelligence`, `roadmaps`, `workspaces`, `admin`):**
+  - Synchronized filters (`/explore/filters`, including `eventType`), keyboard selection, reduced-motion support, and **accessible list fallback** on WebGL failure
+- **Intelligence, Roadmap, AI Project Lab & Admin UI (`intelligence`, `problems`, `projectlab`, `admin`):**
   - Trigger & poll async research (`POST /hackathons/{id}/research`, `GET /research/jobs/{jobId}`), visually separating `OFFICIAL_FACT`, `RESEARCHED_FACT`, and `AI_RECOMMENDATION` with `accessedAt` & source links
   - `/problems/:id` (verbatim official wording + analysis + related papers)
-  - `/roadmaps/:id` (all 26 stages `A–Z`, `NOT_APPLICABLE` badges, dependencies, endpoint refs)
-  - `/workspaces/:id` (task board, progress bar, contextual AI mentor chat)
-  - `/admin` (source health, job monitor, uncertain duplicate review queue)
+  - `/roadmaps/:id` & `/project-lab` (all 26 stages `A–Z`, `NOT_APPLICABLE` badges, task progress, contextual AI guide chat)
+  - `/admin` (users, opportunities, applications, source health, job monitor, uncertain duplicate review queue)
 
 ---
 
@@ -79,10 +78,10 @@ Work runs in **4 parallel waves** instead of waiting sequentially:
 
 | Wave & Phases | Role 1: Backend Lead | Role 2: Frontend | Role 3: API & AI Integration |
 |---|---|---|---|
-| **Wave 1: Foundation**<br>*(Phases 1–2 + early 5/3)* | Init Spring Boot/Maven, Flyway schema (23 tables), JWT auth, response envelopes, `/health`, `/hackathons*`, `/explore/globe`, `/users/me*`, seed fixture data (`DEMO-IN-001..004`) | Init Vite + React + TS + Tailwind + Router + TanStack Query; build layout shell, auth pages, and API client using mock JSON matching `api.md` | Build `HackathonSourceAdapter` interface, SSRF-safe HTTP client, `mock` AI/Search adapters, and research/roadmap JSON schema definitions + fixtures |
-| **Wave 2: Discovery & Globe**<br>*(Phases 3–6)* | Expose `HackathonPersistencePort`, implement `/sources*`, `/admin/discovery/*`, `/admin/review-queue/*`, and hook up internal scheduler auth | Build `/`, `/discover`, `/hackathons/:id`, `/saved`, `/calendar`; build `/explore` **3D Globe** + clusters + filters + WebGL list fallback | Implement 3 permitted source adapters, normalization, dedup engine, field-diff history, idempotent `discovery_jobs`, and `infra/` UTC cron scripts |
-| **Wave 3: AI & Execution**<br>*(Phases 7–9)* | Wire async `202` research/analysis/roadmap job endpoints, implement `/workspaces*` & `/workspaces/{id}/tasks*` ownership & progress | Build intelligence report UI (fact class separation), `/problems/:id`, `/roadmaps/:id` (all 26 A–Z stages), and `/workspaces/:id` + mentor chat UI | Implement 9-agent orchestrator, `VERIFICATION` & `PAPER_RESEARCH`, A–Z `ROADMAP_ARCHITECT` + validator, and contextual `PROJECT_MENTOR` service |
-| **Wave 4: Ops, QA & Launch**<br>*(Phases 10–11)* | Implement `/notifications*`, admin audit logs, contract/security tests, provision PostgreSQL & deploy backend | Build `/admin` views & notification bell; test mobile/desktop, WebGL fallback, loading/empty/error states; deploy frontend | Test source/AI quota outages & prompt-injection fixtures; configure live Cloudflare Cron secrets; prepare cached demo fallback |
+| **Wave 1: Foundation**<br>*(Phases 1–2 + early 3/6)* | Init Spring Boot/Maven + Supabase Flyway (`V1` done), `opportunities` (`HACKATHON`/`CONFERENCE`/`COMPETITION`), `skills`/`user_skills`, profile bio/avatar, `/explore/globe`, `/calendar`, `/hackathons/matches`, seed fixtures | Init Vite + React + TS + Tailwind + Router + TanStack Query; build layout shell, auth pages, Directory, Profiles/Skills & API client matching `api.md` | Build `HackathonSourceAdapter` interface, SSRF-safe HTTP client, `mock` AI/Search adapters, and research/roadmap JSON schema definitions + fixtures |
+| **Wave 2: Discovery, Activity & Globe**<br>*(Phases 3–6)* | Implement applications (`PENDING`..`WITHDRAWN`), document refs, My Activity, certificates, community posts/comments/reactions, and `HackathonPersistencePort` | Connect Opportunities, Conferences, Competitions, My Activity, Certificates, Developer Community & build `/explore` **3D Globe** + WebGL fallback | Implement 3 permitted source adapters (all 3 opportunity types), normalization, dedup engine, field-diff history, idempotent `discovery_jobs`, and `infra/` UTC cron scripts |
+| **Wave 3: AI & Project Lab**<br>*(Phases 7–8)* | Wire async `202` research/analysis/roadmap job endpoints, implement `/project-lab/*` sessions & task updates | Build intelligence report UI (fact class separation), `/problems/:id`, `/roadmaps/:id` (all 26 A–Z stages), and `/project-lab` AI guide UI | Implement 9-agent orchestrator, `VERIFICATION` & `PAPER_RESEARCH`, A–Z `ROADMAP_ARCHITECT` + validator, and contextual AI Project Lab chat logic |
+| **Wave 4: Ops, QA & Launch**<br>*(Phases 9–11)* | Implement Notifications+ (unread count, mark-all-read, prefs), Admin users & opportunities CRUD, contract/security tests, deploy backend | Build `/admin` (users, opportunities, sources, jobs) & notification center; test mobile/desktop, WebGL fallback, error states; deploy frontend | Test source/AI quota outages & prompt-injection fixtures; configure live Cloudflare Cron secrets; prepare cached demo fallback |
 
 ---
 

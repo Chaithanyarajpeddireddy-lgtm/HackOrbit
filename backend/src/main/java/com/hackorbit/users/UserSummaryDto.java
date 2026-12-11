@@ -8,6 +8,10 @@ public record UserSummaryDto(
         String name,
         String email,
         UserRole role,
+        boolean enabled,
+        String bio,
+        String avatarUrl,
+        String location,
         Instant createdAt,
         Instant updatedAt
 ) {
@@ -17,6 +21,10 @@ public record UserSummaryDto(
                 user.getName(),
                 user.getEmail(),
                 user.getRole(),
+                user.isEnabled(),
+                user.getBio(),
+                user.getAvatarUrl(),
+                user.getLocation(),
                 user.getCreatedAt(),
                 user.getUpdatedAt()
         );
