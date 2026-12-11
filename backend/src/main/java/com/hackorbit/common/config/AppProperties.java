@@ -7,11 +7,14 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record AppProperties(
         Jwt jwt,
         Scheduler scheduler,
-        Cors cors
+        Cors cors,
+        Ai ai
 ) {
     public record Jwt(String secret, long accessExpirationMs, long refreshExpirationMs) {}
 
     public record Scheduler(String token) {}
 
     public record Cors(List<String> allowedOrigins) {}
+
+    public record Ai(String provider, String searchProvider) {}
 }

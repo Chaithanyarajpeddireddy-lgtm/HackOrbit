@@ -33,6 +33,9 @@ app:
     token: ${SCHEDULER_TOKEN:hackorbit-local-scheduler-token-replace-me}
   cors:
     allowed-origins: ${APP_PUBLIC_URL:http://localhost:5173}
+  ai:
+    provider: ${AI_PROVIDER:mock}
+    search-provider: ${SEARCH_PROVIDER:mock}
 
 logging:
   level:

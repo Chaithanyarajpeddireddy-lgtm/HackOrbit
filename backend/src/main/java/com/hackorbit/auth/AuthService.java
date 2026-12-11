@@ -58,6 +58,9 @@ public class AuthService {
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, ErrorCode.UNAUTHORIZED, "Invalid email or password");
         }
+        if (!user.isEnabled()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, ErrorCode.FORBIDDEN, "Account is disabled");
+        }
         return issueTokenResponse(user);
     }
 
@@ -68,6 +71,9 @@ public class AuthService {
 
         UserEntity user = userRepository.findById(principal.userId())
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, ErrorCode.UNAUTHORIZED, "User not found"));
+        if (!user.isEnabled()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, ErrorCode.FORBIDDEN, "Account is disabled");
+        }
 
         return issueTokenResponse(user);
     }
@@ -76,6 +82,9 @@ public class AuthService {
     public UserSummaryDto getCurrentUser(UUID userId) {
         UserEntity user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, ErrorCode.UNAUTHORIZED, "User not found"));
+        if (!user.isEnabled()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, ErrorCode.FORBIDDEN, "Account is disabled");
+        }
         return UserSummaryDto.from(user);
     }
 
