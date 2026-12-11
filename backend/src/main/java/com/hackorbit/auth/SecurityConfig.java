@@ -62,7 +62,9 @@ public class SecurityConfig {
                                 "/api/v1/competitions", "/api/v1/competitions/*",
                                 "/api/v1/explore/globe", "/api/v1/explore/filters",
                                 "/api/v1/organizations/*", "/api/v1/people/*", "/api/v1/problems/*",
-                                "/api/v1/skills", "/api/v1/sources"
+                                "/api/v1/skills", "/api/v1/sources",
+                                "/api/v1/certificates/verify/*",
+                                "/api/v1/community/posts", "/api/v1/community/posts/*", "/api/v1/community/posts/*/comments"
                         ).permitAll()
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
