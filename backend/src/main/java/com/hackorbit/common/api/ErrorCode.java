@@ -1,0 +1,14 @@
+package com.hackorbit.common.api;
+
+public enum ErrorCode {
+    VALIDATION_ERROR,
+    UNAUTHORIZED,
+    FORBIDDEN,
+    NOT_FOUND,
+    CONFLICT,
+    RATE_LIMITED,
+    SOURCE_UNAVAILABLE,
+    AI_PROVIDER_UNAVAILABLE,
+    JOB_ALREADY_RUNNING,
+    INTERNAL_ERROR
+}
