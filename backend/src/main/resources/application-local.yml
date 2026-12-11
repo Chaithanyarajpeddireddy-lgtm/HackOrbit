@@ -1,0 +1,4 @@
+logging:
+  level:
+    com.hackorbit: DEBUG
+    org.flywaydb: INFO
