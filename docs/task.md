@@ -53,11 +53,11 @@
 **Done:** scheduled scans update database and UI without manual entry.
 
 ## Phase 5 — Applications, documents, certificates & developer community (Backend)
-- [ ] Add Flyway migrations for `opportunity_registrations`, `registration_documents`, `certificates`, `community_posts`, `community_comments`, `community_reactions`.
-- [ ] Implement registration/application APIs (`PENDING`, `APPROVED`, `REJECTED`, `WITHDRAWN`) for hackathons & competitions, plus required-document reference/upload support.
-- [ ] Implement My Activity APIs (`GET /users/me/applications`, `GET /users/me/registered-hackathons`).
-- [ ] Implement certificate storage, download, public verification (`/certificates/verify/{code}`), and `My Certificates` API.
-- [ ] Implement Developer Community APIs (posts, comments, reactions).
+- [x] Add Flyway migrations for `opportunity_registrations`, `registration_documents`, `certificates`, `community_posts`, `community_comments`, `community_reactions`.
+- [x] Implement registration/application APIs (`PENDING`, `APPROVED`, `REJECTED`, `WITHDRAWN`) for hackathons & competitions, plus required-document reference/upload support.
+- [x] Implement My Activity APIs (`GET /users/me/applications`, `GET /users/me/registered-hackathons`).
+- [x] Implement certificate storage, download, public verification (`/certificates/verify/{code}`), and `My Certificates` API.
+- [x] Implement Developer Community APIs (posts, comments, reactions).
 **Done:** users can apply with documents, view My Activity & Certificates, and interact in Developer Community.
 
 ## Phase 6 — Frontend directory, 3D globe & fixed UI alignment
