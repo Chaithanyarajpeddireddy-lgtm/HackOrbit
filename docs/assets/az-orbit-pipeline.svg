@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="100%" height="190" role="img" aria-label="HackOrbit 26-Stage A to Z Execution Pipeline">
+  <rect width="1200" height="190" rx="14" fill="#030712" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="32" y="34" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="700">
+    26-Stage A–Z Roadmap Engine &amp; AI Project Lab Pipeline
+  </text>
+
+  <path id="orbitTrack" d="M 70 110 L 1130 110" stroke="#1e3a5f" stroke-width="3" fill="none"/>
+  <circle r="5" fill="#38bdf8">
+    <animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#orbitTrack"/></animateMotion>
+  </circle>
+  <circle r="4" fill="#34d399">
+    <animateMotion dur="4.2s" begin="2.1s" repeatCount="indefinite"><mpath href="#orbitTrack"/></animateMotion>
+  </circle>
+
+  <g transform="translate(32, 62)">
+    <rect width="265" height="102" rx="10" fill="#0f172a" stroke="#0284c7" stroke-width="1.3"/>
+    <text x="16" y="28" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">STAGES A–F · DISCOVER &amp; SCOPE</text>
+    <text x="16" y="52" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">A Analyze · B Users · C Research</text>
+    <text x="16" y="72" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">D Risks · E Approaches · F MVP</text>
+  </g>
+
+  <g transform="translate(322, 62)">
+    <rect width="265" height="102" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.3"/>
+    <text x="16" y="28" fill="#34d399" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">STAGES G–N · DESIGN &amp; INTEGRATE</text>
+    <text x="16" y="52" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">G Specs · H Arch · I Stack · J DB</text>
+    <text x="16" y="72" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">K APIs · L UI · M AI/ML · N Integrations</text>
+  </g>
+
+  <g transform="translate(612, 62)">
+    <rect width="265" height="102" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1.3"/>
+    <text x="16" y="28" fill="#a5b4fc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">STAGES O–T · BUILD &amp; HARDEN</text>
+    <text x="16" y="52" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">O Milestones · P Roles · Q Build</text>
+    <text x="16" y="72" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">R Testing · S Security · T Deploy</text>
+  </g>
+
+  <g transform="translate(902, 62)">
+    <rect width="266" height="102" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.3"/>
+    <text x="16" y="28" fill="#fbbf24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">STAGES U–Z · LAUNCH &amp; WIN</text>
+    <text x="16" y="52" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">U Monitor · V Demo · W Pitch</text>
+    <text x="16" y="72" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5">X Submit · Y Scale · Z Final Gate</text>
+  </g>
+</svg>

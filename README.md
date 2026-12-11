@@ -1,139 +1,246 @@
-# HackOrbit — Global Hackathon Intelligence & Execution Platform
+<div align="center">
 
-**Version:** 2.0 | **Status:** Hackathon project specification | **Project name:** HackOrbit
+<img src="docs/assets/hero-banner.svg" alt="HackOrbit — Global Opportunity Intelligence & Execution Platform" width="100%" />
 
-## 1. Vision
-HackOrbit discovers hackathons worldwide—including college, community, company, regional and online events—then researches each event and helps participants turn its problem statements into buildable projects.
+<br/><br/>
 
-The product has four connected pillars:
-1. **Discover:** automatically find and refresh hackathons from permitted public sources.
-2. **Explore:** browse events through an interactive 3D globe, filters, clusters and event previews.
-3. **Understand:** investigate official event information, organizers, sponsors, collaborators, judges, mentors, judging criteria, problem statements and relevant research.
-4. **Build:** generate an A–Z project roadmap and provide a contextual AI mentor and progress workspace.
+[![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](backend/pom.xml)
+[![Spring Boot 4.0.6](https://img.shields.io/badge/Spring%20Boot-4.0.6-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](backend/pom.xml)
+[![Supabase PostgreSQL 17](https://img.shields.io/badge/Supabase-PostgreSQL%2017-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](backend/src/main/resources/db/migration)
+[![Flyway V1-V6](https://img.shields.io/badge/Flyway-V1%E2%80%93V6%20Live-CC0200?style=for-the-badge&logo=flyway&logoColor=white)](backend/src/main/resources/db/migration)
+[![Tests 16 Passing](https://img.shields.io/badge/Integration%20Tests-16%2F16%20Passing-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](backend/src/test/java/com/hackorbit)
+[![Team 089](https://img.shields.io/badge/Team%20089-NeuralNexus-818CF8?style=for-the-badge)](#team-neuralnexus--team-id-089)
 
-HackOrbit is not simply a hackathon directory. Its core value is **Discovery + Intelligence + Execution**.
+<p>
+  <strong>Global Hackathon, Conference &amp; Competition Intelligence Backend · Provenance-Backed APIs · 26-Stage A–Z Roadmap Engine</strong>
+</p>
 
-## 2. Non-negotiable rules
-- Official organizer/rulebook information is the authority for event requirements.
-- Preserve the exact official problem statement separately from AI interpretation.
-- Distinguish `OFFICIAL_FACT`, `RESEARCHED_FACT` and `AI_RECOMMENDATION`.
-- Every factual AI claim must link to evidence or be marked `UNVERIFIED`.
-- Never invent dates, deadlines, prizes, judges, sponsors, papers, URLs or eligibility.
-- If information is unavailable, return `NOT_PUBLIC`.
-- Store timestamps in UTC and show local time in the UI.
-- Deduplicate events and make scheduled jobs idempotent.
-- Respect source terms, robots rules, API quotas, rate limits, access controls and copyright.
-- Do not bypass logins, CAPTCHAs, paywalls or other restrictions.
-- All long-running discovery/research/generation work is asynchronous.
-- Frontend features must use the exact endpoint contracts in `api.md`.
+[Architecture](#system-architecture) • [Backend Showcase](#backend-engine--schema-showcase) • [API Modules](#backend-progress--api-modules) • [Adapters Registry](#planned-adapter-registry-track-a) • [Quickstart](#local-quickstart) • [Team](#team-neuralnexus--team-id-089)
 
-## 3. Feature scope
+</div>
 
-### 3.1 Global discovery and automatic updates
-Sources may include Unstop, Devfolio, Devpost, MLH, HackerEarth, Hack2skill, Kaggle competitions, DoraHacks, university/college websites, company innovation pages, community event calendars and official announcements. Integrate only through permitted APIs, feeds, search results, public pages or authorized imports.
+---
 
-The system must:
-- Discover new events, including small/local events where discoverable.
-- Normalize title, dates, eligibility, format, location, team size, prizes and URLs.
-- Store all source URLs and retrieval timestamps.
-- Detect cross-platform duplicates.
-- Recheck event pages and detect material changes.
-- Track deadline, date, location, prize, rule, sponsor, judge and problem-statement changes.
-- Mark completed, cancelled and postponed events where evidence supports it.
-- Expose source health, last successful scan and job history.
+## What Is HackOrbit?
 
-Default schedules (configurable, UTC):
-| Job | Frequency |
-|---|---|
-| Discover new events | Every 3 hours |
-| Refresh known events | Every 6 hours |
-| Recheck deadlines | Every 12 hours |
-| Expiry/status processing | Daily at 02:00 |
-| Deep AI research | New event or material change |
+Most portals act as static event lists. **HackOrbit** is an end-to-end **Discovery + Intelligence + Execution** platform across **Hackathons**, **Developer Conferences**, and **Algorithmic/ML Competitions**:
 
-### 3.2 Interactive 3D global exploration
-Use React Three Fiber/Three.js to render a rotatable, zoomable Earth.
-- Show verified physical event coordinates as markers.
-- Cluster dense marker groups.
-- Filters: country/region, date, category, online/hybrid/in-person, skill, eligibility, prize and registration status.
-- Selecting a marker opens an event preview; the preview links to the event detail page.
-- Online and unlocated events appear in separate lists/collections, never at fabricated coordinates.
-- Provide a list fallback for WebGL failure, accessibility and low-power devices.
-- Globe data is supplied by `GET /api/v1/explore/globe`.
+| Pillar | What the Backend Delivers | Core Engineering Guarantee |
+|---|---|---|
+| **1. Discover** | Multi-type opportunity registry (`HACKATHON`, `CONFERENCE`, `COMPETITION`) with source provenance & change history | Zero fabricated URLs, prizes, or deadlines; provenance stored in `event_sources` |
+| **2. Explore** | Segregated globe payload (`GET /api/v1/explore/globe` → `physicalEvents`, `onlineEvents`, `unlocatedEvents`), facet filters, user-skill match scoring, `.ics` calendar export | Online events never receive fake map coordinates; all timestamps stored in UTC |
+| **3. Understand** | Async research jobs (`202 Accepted`), evidence-linked claims (`OFFICIAL_FACT` vs `RESEARCHED_FACT` vs `AI_RECOMMENDATION`), verbatim problem analysis, paper retrieval | Missing facts explicitly return `NOT_PUBLIC`; external evidence preserves `accessedAt` |
+| **4. Build** | **26-stage A–Z Roadmaps** + **AI Project Lab** sessions/tasks/chat, plus Registrations, Documents, Certificates (`HO-2026-*` verification), Community, Notifications+ & Admin Console | Acyclic `A–Z` schema validation; strict JWT + `USER`/`ADMIN` RBAC |
 
-### 3.3 Event intelligence
-Research:
-- Official event description, deadlines, eligibility, rules, team limits, prizes, submission requirements and judging criteria.
-- Organizer identity, website, products, public initiatives and relevant technology.
-- Sponsors, collaborators and documented roles.
-- Judges, jury, mentors and speakers using relevant public professional sources only.
-- Official tracks/problem statements.
-- Related research papers, standards, open-source work and current technical documentation.
+---
 
-### 3.4 A–Z project roadmaps
-Generate exactly 26 ordered stages for each selected problem statement:
-A Analyze challenge; B Define users/problem; C Research existing work; D Assumptions/risks; E Compare approaches; F Scope MVP; G Requirements; H Architecture; I Stack; J Database; K APIs; L UI/UX; M AI/ML; N Integrations; O Milestones; P Team roles; Q Implementation; R Testing; S Security/privacy; T Deployment; U Monitoring; V Demo; W Pitch; X Submission; Y Future improvements; Z Final quality gate.
+## System Architecture
 
-Each stage includes objective, prerequisites, ordered steps, deliverables, acceptance criteria, estimate, dependencies, endpoint references, risks and sources. Adapt to team size, available hours, skill level and official constraints. Mark genuinely irrelevant stages `NOT_APPLICABLE` with a reason; never silently omit them.
+<div align="center">
+  <img src="docs/assets/architecture-flow.svg" alt="HackOrbit Modular Monolith Architecture Flow" width="100%" />
+</div>
 
-## 4. Roles
-- `USER`: discover, save events, generate roadmaps and manage workspaces.
-- `ADMIN`: configure sources, inspect jobs, resolve uncertain duplicates and moderate content.
-- `SYSTEM`: internal scheduler/worker identity, not a human login.
+<details>
+<summary><strong>View Interactive Mermaid Data-Flow &amp; Database ER Diagram</strong></summary>
 
-## 5. Preferred technology stack
-| Layer | Technology |
-|---|---|
-| Frontend | React + TypeScript + Vite |
-| UI | Tailwind CSS |
-| 3D globe | Three.js + React Three Fiber |
-| Client data | TanStack Query |
-| Backend | Java + Spring Boot |
-| Database | PostgreSQL / Supabase PostgreSQL |
-| Migrations | Flyway |
-| Auth | Spring Security + JWT |
-| Scheduler | Cloudflare Workers Cron or equivalent |
-| AI | Provider-neutral LLM adapter |
-| Search | Provider-neutral web search/retrieval adapter |
-| Semantic retrieval | pgvector, optional |
-| Hosting | Free-tier-first providers, subject to quotas |
+```mermaid
+flowchart LR
+    subgraph Ingestion["External Sources & Academic APIs (Track A)"]
+        S1["Public Feeds<br/>Devpost · Codeforces · Developers.events"]
+        S2["Conference & Contest APIs<br/>Confs.tech · WikiCFP · CLIST · Kaggle"]
+        S3["Academic Retrieval<br/>OpenAlex · arXiv · Crossref"]
+    end
 
-Use a modular monolith for the hackathon; avoid premature microservices.
+    subgraph Core["Spring Boot 4 Modular Monolith (/api/v1)"]
+        AUTH["Auth & JWT RBAC<br/>USER / ADMIN"]
+        OPP["Opportunities · Globe<br/>Matches · Calendar"]
+        ACT["Registrations · Docs<br/>Certificates · Community"]
+        LAB["Research · Papers<br/>A–Z Roadmaps · AI Lab"]
+        OPS["Notifications+<br/>Admin Console · Audit"]
+    end
 
-## 6. Repository layout
-```text
-hackorbit/
-├── README.md
-├── .env.example
-├── .gitignore
-├── docs/
-│   ├── design.md
-│   ├── api.md
-│   ├── task.md
-│   ├── procedure.md
-│   ├── knowledgebased.md
-│   ├── providers.md
-│   ├── team-split.md
-│   ├── demo.md
-│   └── testing.md
-├── frontend/
-├── backend/
-└── infra/
+    subgraph DB["Persistence & Providers"]
+        PG[("Supabase PostgreSQL 17<br/>Flyway V1–V6")]
+        AI["AiProviderPort<br/>Gemini / OpenAI-Compat / Mock"]
+    end
+
+    Ingestion -->|SSRF Guard + Dedup| Core
+    Core <--> PG
+    LAB <--> AI
 ```
 
-## 7. Free-tier reality
-A free-tier prototype is possible, but not unlimited. AI/search quotas, database storage, hosting sleep/cold starts, scheduled executions, geocoding, map textures and bandwidth may have limits or change. Some event sites prohibit automated scraping or have no public API. Search engines may miss private or poorly indexed events. Use adapters, caching, rate limits, retries, manual event submission and a visible coverage/last-checked indicator. Do not promise every hackathon on Earth.
+```mermaid
+erDiagram
+    USERS ||--o{ USER_SKILLS : has
+    SKILLS ||--o{ USER_SKILLS : maps
+    USERS ||--o{ SAVED_OPPORTUNITIES : bookmarks
+    OPPORTUNITIES ||--o{ SAVED_OPPORTUNITIES : saved_in
+    OPPORTUNITIES ||--o{ PROBLEM_STATEMENTS : contains
+    OPPORTUNITIES ||--o{ OPPORTUNITY_REGISTRATIONS : accepts
+    OPPORTUNITIES ||--o{ CERTIFICATES : issues
+    OPPORTUNITIES ||--o{ COMMUNITY_POSTS : discusses
+    PROBLEM_STATEMENTS ||--o{ ROADMAPS : generates
+    ROADMAPS ||--o{ PROJECT_LAB_SESSIONS : runs_in
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o{ ADMIN_AUDIT_LOGS : records
+```
 
-## 8. Definition of done
-MVP is demonstrable when it:
-1. Imports/discovers events from at least three permitted source types.
-2. Stores provenance and avoids duplicates.
-3. Runs scheduled refresh and records field changes.
-4. Displays a working 3D globe with filters and event selection.
-5. Displays event details with official links and verification status.
-6. Produces source-backed event/problem research.
-7. Generates all 26 A–Z roadmap stages.
-8. Creates a workspace with task tracking and contextual AI help.
-9. Passes critical tests in `testing.md`.
+</details>
 
-See all companion files for implementation contracts.
+---
+
+## Backend Engine & Schema Showcase
+
+<div align="center">
+  <img src="docs/assets/backend-showcase.svg" alt="HackOrbit Spring Boot Backend API and Flyway V1-V6 Showcase" width="100%" />
+</div>
+
+<details>
+<summary><strong>View Live Supabase Verification Snapshot (Verified via Spring Boot + PowerShell)</strong></summary>
+
+- `GET /api/v1/health` → `status: UP`, `database: UP`, `service: HackOrbit`
+- `GET /api/v1/explore/globe` → separates `physicalEvents`, `onlineEvents`, and `unlocatedEvents` across `HACKATHON`, `CONFERENCE`, and `COMPETITION`
+- `POST /api/v1/certificates` & `GET /api/v1/certificates/verify/{code}` → generates & publicly verifies `HO-2026-*` credentials
+- `POST /api/v1/problems/{id}/analyze` → queues async `PROBLEM_ANALYSIS` research job (`status: QUEUED`)
+- `GET /api/v1/notifications/preferences` → configurable email/in-app/deadline/match/application toggles
+- `GET /api/v1/admin/dashboard` → role-protected RBAC console returning live Supabase counts & audit logs
+
+</details>
+
+---
+
+## 26-Stage A–Z Execution Pipeline
+
+<div align="center">
+  <img src="docs/assets/az-orbit-pipeline.svg" alt="26-Stage A-Z Roadmap Pipeline" width="100%" />
+</div>
+
+Every generated roadmap validates **all 26 stages (`A` through `Z`)** via `RoadmapValidator`—enforcing acyclic dependencies, time budgets, `/api/v1` endpoint references, and explicit `NOT_APPLICABLE` rationales rather than silently skipping stages.
+
+---
+
+## Backend Progress & API Modules
+
+The **Spring Boot 4.0.6 (Java 21)** modular monolith backend is **implemented through Phase 9**, verified against both **H2 (`MODE=PostgreSQL`)** and live **Supabase PostgreSQL 17**, with **`16/16` integration tests passing**.
+
+| Phase | Domain Modules & Flyway Migrations | Status |
+|---|---|---|
+| **Phase 0–1** | `V1` schema, Health (`/api/v1/health`), JWT Auth (`/auth/register`, `/login`, `/refresh`, `/me`), RBAC (`USER`/`ADMIN`), Envelope & Exception Handling | **Done & Live** |
+| **Phase 2** | `V2`–`V3` schema, Opportunities (`HACKATHON`, `CONFERENCE`, `COMPETITION`), Globe (`/explore/globe`), Facets, Calendar `.ics` export, Profiles/Skills, User-Match scoring, Orgs/People/Problems, Demo fixtures | **Done & Live** |
+| **Phase 5** | `V4` schema, Registrations (`PENDING`..`WITHDRAWN`), Document uploads/refs, My Activity, Certificate generation/download/public verify (`/certificates/verify/{code}`), Community Posts/Comments/Reactions | **Done & Live** |
+| **Phase 8** | `V5` schema, Async Research (`202` jobs), Verbatim Problem Analysis, Related Papers, 26-Stage A–Z Roadmap + Validator, **AI Project Lab** projects/sessions/chat (`AiProviderPort`) | **Done & Live** |
+| **Phase 9** | `V6` schema, **Notifications+** (unread count, mark-read, read-all, preferences, auto alerts), **Admin Console** (users, opportunities CRUD, registration review, sources, discovery/research jobs, duplicate review queue, audit logs) | **Done & Live** |
+| **Phase 3–4** | Live `HackathonSourceAdapter` implementations, SSRF-safe HTTP fetcher, normalization/diffing engine, internal cron scheduler (`/internal/scheduler/*`) | **Next (Track A)** |
+| **Phase 7 (Live)** | Live `GeminiAiProviderAdapter` + `OpenAlex` / `arXiv` / `Crossref` / Search adapters | **Next (Track A)** |
+| **Phase 6** | React + TypeScript + Vite + Tailwind + Three.js 3D Globe client in `frontend/` | **Next (Track B)** |
+| **Phase 10–11** | Full outage/quota/WebGL fallback QA + Render/Vercel/Cloudflare deployment | **Final Gate** |
+
+*(Scoped out per team spec: OTP email verification & multi-user real-time team workspaces.)*
+
+---
+
+## Planned Adapter Registry (Track A)
+
+HackOrbit isolates every external dependency behind swappable Java interfaces so a single upstream rate limit never breaks the platform:
+
+<details>
+<summary><strong>View All Source, AI &amp; Academic Adapters</strong></summary>
+
+1. **Opportunity Discovery (`HackathonSourceAdapter`)**
+   - *Hackathons:* `DevpostApiAdapter` (`devpost.com/api/hackathons`), `GtmHackathonsAdapter` (`feed.xml` & `/api/events`), `PublicPageJsonLdAdapter` (`Schema.org/Event` with `robots.txt` + SSRF guard), `ManualImportAdapter`.
+   - *Conferences:* `DevelopersEventsAdapter` (`developers.events/all-events.json` & `/all-cfps.json`), `ConfsTechGitHubAdapter` (`tech-conferences/conference-data`), `WikiCfpRssAdapter`.
+   - *Competitions:* `CodeforcesApiAdapter` (`codeforces.com/api/contest.list`), `ClistAggregatorAdapter` (`clist.by/api/v4/contest/` — free key), `KaggleCompetitionsAdapter` (`kaggle.json` — free token).
+2. **AI / LLM Providers (`AiProviderPort`)**
+   - `MockAiProviderAdapter` *(active default for tests/offline fallback)*, `GeminiAiProviderAdapter` (`AI_PROVIDER=gemini`), `OpenAiCompatibleAiAdapter` *(fallback for Groq/OpenRouter/OpenAI/Ollama)*.
+3. **Academic & Web Retrieval (`SearchProviderAdapter`)**
+   - `OpenAlexSearchAdapter` (`api.openalex.org/works`), `ArxivSearchAdapter` (`export.arxiv.org/api/query`), `CrossrefSearchAdapter` (`api.crossref.org/works`), optional `TavilySearchAdapter` / `SerperSearchAdapter`.
+
+</details>
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Backend** | Java 21, Spring Boot `4.0.6`, Spring Security (`USER`/`ADMIN`), JJWT `0.12.6`, Spring Data JPA, Flyway |
+| **Database** | PostgreSQL 17 (Supabase) in `local`/`prod`; H2 (`MODE=PostgreSQL`) in `test` |
+| **Frontend *(Planned)*** | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Three.js + React Three Fiber |
+| **Scheduler / Infra** | Spring `@Scheduled` + Cloudflare Workers Cron (UTC) · Docker Compose (`infra/`) |
+| **AI & Retrieval** | Provider-neutral `AiProviderPort` (`mock` / `gemini` / `openai-compatible`), OpenAlex & arXiv |
+
+---
+
+## Local Quickstart
+
+### Prerequisites
+- **Java 21+** (Maven Wrapper `.\mvnw.cmd` / `./mvnw` is bundled in `backend/`)
+- **PostgreSQL 17** or **Supabase PostgreSQL** connection string
+- *(Optional)* **Docker** via [`infra/docker-compose.yml`](infra/docker-compose.yml)
+
+### 1. Configure Environment
+Copy [`.env.example`](.env.example) and set your database + JWT values:
+
+```powershell
+# PowerShell session example (never commit real secrets)
+$env:DATABASE_URL="jdbc:postgresql://<host>:5432/postgres?sslmode=require"
+$env:DATABASE_USERNAME="<db-user>"
+$env:DATABASE_PASSWORD="<db-password>"
+$env:JWT_SECRET="replace-with-a-32-plus-byte-random-secret-key"
+```
+
+### 2. Run Backend & Integration Tests
+
+```powershell
+cd backend
+.\mvnw.cmd -B test          # Runs all 16 integration tests on H2
+.\mvnw.cmd spring-boot:run  # Applies Flyway V1–V6 migrations and starts on :8080
+```
+
+### 3. Smoke Check
+
+```powershell
+Invoke-RestMethod "http://localhost:8080/api/v1/health" | Select-Object -ExpandProperty data
+Invoke-RestMethod "http://localhost:8080/api/v1/explore/globe" | Select-Object -ExpandProperty data
+```
+
+---
+
+## Repository Layout & Specifications
+
+```text
+hack/
+├── README.md                          # Project overview, backend showcase & quickstart
+├── .env.example                       # Environment variable template (no real secrets)
+├── HackOrbit_Presentation_v2.pptx     # 11-slide project pitch deck
+├── backend/                           # Spring Boot 4 modular monolith + Flyway V1–V6 + tests
+├── frontend/                          # React + TypeScript + Three.js 3D Globe client
+├── infra/                             # Docker Compose & scheduled cron setup
+└── docs/
+    ├── assets/                        # Animated SVGs & design reference mockups
+    ├── api.md                         # Canonical /api/v1 endpoint & envelope specification
+    ├── design.md                      # Domain entities, package boundaries & UX architecture
+    ├── task.md                        # Phase-by-phase build checklist
+    ├── providers.md                   # AI, search & source adapter quota registry
+    ├── knowledgebased.md              # Non-negotiable evidence, truth & security rules
+    ├── procedure.md                   # Execution workflow & operational guardrails
+    ├── team-split.md                  # 3-member module boundaries & merge checkpoints
+    ├── testing.md                     # Acceptance gates & test matrix
+    └── demo.md                        # Live judging demo script
+```
+
+---
+
+## Team NeuralNexus (`Team ID: 089`)
+
+| Member | Role | Primary Ownership |
+|---|---|---|
+| **P. Chaithanya Raj** | Team Lead — Core Backend & Platform | Spring Boot Modular Monolith, Flyway `V1`–`V6`, Supabase PostgreSQL, Security, Admin Console |
+| **Shaik Sameer Ahmed** | API, Discovery & AI Integration | Permitted Source Adapters (`HackathonSourceAdapter`), Cron Scheduler, Gemini & Academic Search |
+| **Shaik Rahimullah** | Frontend & Interactive 3D Globe | React + TypeScript + Tailwind UI, Three.js 3D Earth Explorer, AI Project Lab UI |
+
+---
+
+<div align="center">
+  <sub>Built with strict evidence verification, UTC-normalized scheduling, and provider-neutral AI orchestration.</sub>
+</div>

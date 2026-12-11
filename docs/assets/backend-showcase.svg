@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="420" role="img" aria-label="HackOrbit Spring Boot Backend API and Database Showcase">
+  <defs>
+    <linearGradient id="bkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="100%" stop-color="#0a1628"/>
+    </linearGradient>
+    <filter id="bkGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="16" fill="url(#bkBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.5" font-weight="700">
+    HackOrbit Core Backend — Modular Monolith &amp; Live Supabase Telemetry
+  </text>
+  <text x="36" y="64" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5">
+    Spring Boot 4.0.6 · Java 21 · Spring Security JWT · Flyway V1–V6 · PostgreSQL 17
+  </text>
+
+  <!-- Live Status Badge top right -->
+  <g transform="translate(930, 26)">
+    <rect width="234" height="34" rx="17" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+    <circle cx="20" cy="17" r="4.5" fill="#34d399" filter="url(#bkGlow)">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="34" y="21.5" fill="#a7f3d0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="700">
+      SUPABASE LIVE · 16/16 TESTS
+    </text>
+  </g>
+
+  <!-- Row 1: 4 Domain Cards -->
+  <g transform="translate(36, 92)">
+    <rect width="268" height="140" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700">IDENTITY, PROFILE &amp; RBAC</text>
+    <text x="16" y="52" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">POST /auth/register · login · refresh</text>
+    <text x="16" y="72" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11.5">GET/PATCH /users/me · preferences</text>
+    <text x="16" y="92" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11.5">GET/POST/DEL /users/me/skills</text>
+    <rect x="16" y="106" width="236" height="22" rx="5" fill="#082f49"/>
+    <text x="134" y="121" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">JJWT HS256 · BCrypt · USER/ADMIN</text>
+  </g>
+
+  <g transform="translate(322, 92)">
+    <rect width="268" height="140" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#34d399" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700">OPPORTUNITIES &amp; GLOBE</text>
+    <text x="16" y="52" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">GET /opportunities · hackathons</text>
+    <text x="16" y="72" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11.5">GET /conferences · competitions</text>
+    <text x="16" y="92" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11.5">GET /explore/globe · /matches · .ics</text>
+    <rect x="16" y="106" width="236" height="22" rx="5" fill="#064e3b"/>
+    <text x="134" y="121" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">Verified Coords · Dynamic Specs</text>
+  </g>
+
+  <g transform="translate(608, 92)">
+    <rect width="268" height="140" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#a5b4fc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700">ACTIVITY, CERTS &amp; COMMUNITY</text>
+    <text x="16" y="52" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">POST /opportunities/{id}/register</text>
+    <text x="16" y="72" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11.5">GET /certificates/verify/{code}</text>
+    <text x="16" y="92" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11.5">GET/POST /community/posts · votes</text>
+    <rect x="16" y="106" width="236" height="22" rx="5" fill="#1e1b4b"/>
+    <text x="134" y="121" text-anchor="middle" fill="#c7d2fe" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">Multipart Docs · HO-2026 Verify</text>
+  </g>
+
+  <g transform="translate(894, 92)">
+    <rect width="270" height="140" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="16" y="28" fill="#fbbf24" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="700">RESEARCH, A–Z &amp; ADMIN OPS</text>
+    <text x="16" y="52" fill="#e2e8f0" font-family="Consolas, monospace" font-size="11.5">POST /problems/{id}/roadmaps</text>
+    <text x="16" y="72" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11.5">POST /project-lab/sessions/{id}/chat</text>
+    <text x="16" y="92" fill="#cbd5e1" font-family="Consolas, monospace" font-size="11.5">GET /admin/dashboard · notifications</text>
+    <rect x="16" y="106" width="238" height="22" rx="5" fill="#451a03"/>
+    <text x="135" y="121" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="600">Async 202 Jobs · Audit Logs</text>
+  </g>
+
+  <!-- Animated Flyway Migration Pipeline Strip -->
+  <g transform="translate(36, 254)">
+    <rect width="1128" height="134" rx="12" fill="#070f1d" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="20" y="28" fill="#e2e8f0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+      FLYWAY MIGRATION TIMELINE (V1 → V6 ACTIVE ON SUPABASE POSTGRESQL 17)
+    </text>
+
+    <path id="migTrack" d="M 55 82 L 1070 82" stroke="#1e3a5f" stroke-width="2.5" fill="none"/>
+    <circle r="4.5" fill="#34d399" filter="url(#bkGlow)">
+      <animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#migTrack"/></animateMotion>
+    </circle>
+
+    <g transform="translate(24, 48)">
+      <rect width="168" height="66" rx="8" fill="#0f172a" stroke="#0284c7"/>
+      <text x="84" y="22" text-anchor="middle" fill="#38bdf8" font-family="Consolas, monospace" font-size="12" font-weight="700">V1 · Auth</text>
+      <text x="84" y="42" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">users · RBAC</text>
+    </g>
+
+    <g transform="translate(206, 48)">
+      <rect width="176" height="66" rx="8" fill="#0f172a" stroke="#10b981"/>
+      <text x="88" y="22" text-anchor="middle" fill="#34d399" font-family="Consolas, monospace" font-size="12" font-weight="700">V2–V3 · Core</text>
+      <text x="88" y="42" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">opportunities · skills</text>
+      <text x="88" y="56" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10">orgs · people · 6 seeds</text>
+    </g>
+
+    <g transform="translate(396, 48)">
+      <rect width="176" height="66" rx="8" fill="#0f172a" stroke="#818cf8"/>
+      <text x="88" y="22" text-anchor="middle" fill="#a5b4fc" font-family="Consolas, monospace" font-size="12" font-weight="700">V4 · Activity</text>
+      <text x="88" y="42" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">registrations · docs</text>
+      <text x="88" y="56" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10">certs · community</text>
+    </g>
+
+    <g transform="translate(586, 48)">
+      <rect width="176" height="66" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+      <text x="88" y="22" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, monospace" font-size="12" font-weight="700">V5 · AI &amp; A–Z</text>
+      <text x="88" y="42" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">research · papers</text>
+      <text x="88" y="56" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10">roadmaps · project lab</text>
+    </g>
+
+    <g transform="translate(776, 48)">
+      <rect width="176" height="66" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+      <text x="88" y="22" text-anchor="middle" fill="#fbbf24" font-family="Consolas, monospace" font-size="12" font-weight="700">V6 · Ops &amp; Admin</text>
+      <text x="88" y="42" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">notifications · prefs</text>
+      <text x="88" y="56" text-anchor="middle" fill="#64748b" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10">jobs · queue · audit</text>
+    </g>
+
+    <g transform="translate(966, 48)">
+      <rect width="142" height="66" rx="8" fill="#082f49" stroke="#38bdf8" stroke-dasharray="4 3"/>
+      <text x="71" y="24" text-anchor="middle" fill="#bae6fd" font-family="Consolas, monospace" font-size="12" font-weight="700">Track A Next</text>
+      <text x="71" y="44" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11">Live Feeds · Cron</text>
+      <text x="71" y="58" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10">Gemini + OpenAlex</text>
+    </g>
+  </g>
+</svg>
