@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="100%" height="360" role="img" aria-label="HackOrbit Global Opportunity Intelligence Banner">
+  <defs>
+    <radialGradient id="bgGlow" cx="76%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#0d3b66" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#071526" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="planetGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="55%" stop-color="#0c2344"/>
+      <stop offset="100%" stop-color="#030916"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="360" rx="18" fill="url(#bgGlow)"/>
+  <rect x="1" y="1" width="1198" height="358" rx="17" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Subtle Starfield -->
+  <g fill="#e2e8f0">
+    <circle cx="95" cy="54" r="1.4"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="240" cy="38" r="1.1"><animate attributeName="opacity" values="0.3;1;0.3" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="420" cy="68" r="1.6"><animate attributeName="opacity" values="0.15;0.85;0.15" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="585" cy="42" r="1.2"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.6s" repeatCount="indefinite"/></circle>
+    <circle cx="690" cy="95" r="1.5"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="4.5s" repeatCount="indefinite"/></circle>
+    <circle cx="1115" cy="62" r="1.6"><animate attributeName="opacity" values="0.3;1;0.3" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="1145" cy="285" r="1.3"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="755" cy="308" r="1.4"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="3.9s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- Animated Orbital Globe on Right -->
+  <g transform="translate(940, 185)">
+    <circle r="118" fill="#0ea5e9" opacity="0.08" filter="url(#glow)"/>
+    <circle r="92" fill="url(#planetGrad)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+
+    <!-- Latitude / Longitude wireframe arcs -->
+    <ellipse rx="92" ry="30" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1"/>
+    <ellipse rx="92" ry="62" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1"/>
+    <ellipse rx="36" ry="92" fill="none" stroke="#34d399" stroke-opacity="0.22" stroke-width="1"/>
+    <ellipse rx="68" ry="92" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1"/>
+
+    <!-- Pulsing Opportunity Pins on Globe -->
+    <g fill="#34d399" filter="url(#glow)">
+      <circle cx="-38" cy="-22" r="4"><animate attributeName="r" values="3.5;5.5;3.5" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="32" cy="-14" r="4"><animate attributeName="r" values="3.5;5.5;3.5" dur="2.6s" repeatCount="indefinite"/></circle>
+      <circle cx="12" cy="36" r="3.5"><animate attributeName="r" values="3;5;3" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="-22" cy="28" r="3.5" fill="#38bdf8"><animate attributeName="r" values="3;5;3" dur="2.4s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- Rotating Outer Orbit Rings -->
+    <g transform="rotate(-18)">
+      <ellipse rx="158" ry="48" fill="none" stroke="url(#ringGrad)" stroke-width="1.8" stroke-dasharray="10 6">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite"/>
+      </ellipse>
+      <circle cx="158" cy="0" r="5" fill="#38bdf8" filter="url(#glow)">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <g transform="rotate(24)">
+      <ellipse rx="138" ry="40" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 8">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="28s" repeatCount="indefinite"/>
+      </ellipse>
+      <circle cx="-138" cy="0" r="4" fill="#34d399" filter="url(#glow)">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="7s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- Top Telemetry Pill -->
+  <g transform="translate(64, 52)">
+    <rect width="348" height="30" rx="15" fill="#0f172a" stroke="#1e3a5f" stroke-width="1"/>
+    <circle cx="18" cy="15" r="4" fill="#34d399">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="19" fill="#7dd3fc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">
+      TEAM 089 · NEURALNEXUS · LIVE PLATFORM
+    </text>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="64" y="154" fill="url(#titleGrad)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-1.5">
+    HackOrbit
+  </text>
+  <text x="66" y="196" fill="#cbd5e1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="500">
+    Global Hackathon, Conference &amp; Competition Intelligence
+  </text>
+  <text x="66" y="226" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15">
+    Discover on a 3D Earth · Verify with Evidence · Execute A–Z Roadmaps in AI Project Lab
+  </text>
+
+  <!-- Bottom Feature Pills -->
+  <g transform="translate(64, 268)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="142" height="34" rx="8" fill="#0f172a" stroke="#0284c7" stroke-opacity="0.6"/>
+    <text x="71" y="21" text-anchor="middle" fill="#bae6fd">Spring Boot 4 + Java 21</text>
+
+    <rect x="154" y="0" width="152" height="34" rx="8" fill="#0f172a" stroke="#10b981" stroke-opacity="0.6"/>
+    <text x="230" y="21" text-anchor="middle" fill="#a7f3d0">Supabase PG 17 · V1–V6</text>
+
+    <rect x="318" y="0" width="146" height="34" rx="8" fill="#0f172a" stroke="#6366f1" stroke-opacity="0.6"/>
+    <text x="391" y="21" text-anchor="middle" fill="#c7d2fe">React + Three.js Globe</text>
+
+    <rect x="476" y="0" width="152" height="34" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="552" y="21" text-anchor="middle" fill="#7dd3fc">26-Stage A–Z AI Lab</text>
+  </g>
+</svg>
